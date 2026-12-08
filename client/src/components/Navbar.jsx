@@ -20,12 +20,14 @@ const Navbar = () => {
         </Link>
 
         <nav className="navbar-links">
-          <Link to="/" className="nav-link">
-            Home
-          </Link>
-
           {user ? (
             <>
+              <Link to="/courses" className="nav-link">
+                Courses
+              </Link>
+              <Link to="/my-courses" className="nav-link">
+                My Courses
+              </Link>
               {user.role === 'admin' && (
                 <Link to="/admin" className="nav-link">
                   Admin
@@ -42,6 +44,9 @@ const Navbar = () => {
             </>
           ) : (
             <>
+              <Link to="/" className="nav-link">
+                Home
+              </Link>
               <Link to="/login" className="nav-link">
                 Login
               </Link>
