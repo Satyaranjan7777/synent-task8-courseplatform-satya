@@ -1,5 +1,8 @@
 const express = require('express');
 const dotenv = require('dotenv');
+
+dotenv.config();
+
 const cors = require('cors');
 const morgan = require('morgan');
 const connectDB = require('./config/db');
@@ -10,7 +13,6 @@ const adminRoutes = require('./routes/adminRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const enrollmentRoutes = require('./routes/enrollmentRoutes');
 
-dotenv.config();
 connectDB();
 
 const app = express();
