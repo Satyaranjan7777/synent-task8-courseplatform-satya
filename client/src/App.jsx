@@ -10,6 +10,7 @@ import ResetPassword from './pages/auth/ResetPassword';
 import Courses from './pages/user/Courses';
 import CourseDetails from './pages/user/CourseDetails';
 import MyCourses from './pages/user/MyCourses';
+import Learn from './pages/user/Learn';
 
 const App = () => {
   return (
@@ -28,6 +29,7 @@ const App = () => {
             <Route path="/courses" element={<Courses />} />
             <Route path="/courses/:id" element={<CourseDetails />} />
             <Route path="/my-courses" element={<MyCourses />} />
+            <Route path="/learn/:courseId" element={<Learn />} />
           </Route>
         </Routes>
       </main>
