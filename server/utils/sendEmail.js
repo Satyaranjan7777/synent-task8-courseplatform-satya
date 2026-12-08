@@ -56,8 +56,28 @@ const getResetPasswordEmailTemplate = (name, resetUrl) => `
   </div>
 `;
 
+const getEnrollmentConfirmationEmailTemplate = ({
+  name,
+  courseTitle,
+  amount,
+  paymentId,
+}) => `
+  <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; color: #333;">
+    <h2 style="color: #16a34a;">Enrollment Confirmed!</h2>
+    <p>Hi ${name},</p>
+    <p>You are now enrolled in <strong>${courseTitle}</strong>.</p>
+    <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px; margin: 20px 0;">
+      <p style="margin: 4px 0;"><strong>Course:</strong> ${courseTitle}</p>
+      <p style="margin: 4px 0;"><strong>Amount Paid:</strong> ₹${amount}</p>
+      <p style="margin: 4px 0;"><strong>Payment ID:</strong> ${paymentId}</p>
+    </div>
+    <p>You can start learning right away from your dashboard.</p>
+  </div>
+`;
+
 module.exports = {
   sendEmail,
   getVerificationEmailTemplate,
   getResetPasswordEmailTemplate,
+  getEnrollmentConfirmationEmailTemplate,
 };
