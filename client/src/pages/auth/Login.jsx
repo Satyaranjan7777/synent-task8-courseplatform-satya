@@ -45,9 +45,9 @@ const Login = () => {
 
     setSubmitting(true);
     try {
-      await login(formData.email.trim(), formData.password);
+      const data = await login(formData.email.trim(), formData.password);
       toast.success('Welcome back!');
-      navigate('/', { replace: true });
+      navigate(data.user?.role === 'admin' ? '/admin' : '/', { replace: true });
     } catch (error) {
       const msg = error.response?.data?.message || 'Login failed';
       setServerError(msg);
